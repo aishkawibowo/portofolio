@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { Reveal } from '@/components/ui/Reveal';
 import { education, certifications } from '@/data/education';
-import { GraduationCap, Award, Wrench } from 'lucide-react';
+import { GraduationCap, Award, Wrench, ExternalLink } from 'lucide-react';
 
 const tools = [
   'Linux Server (Ubuntu)',
@@ -93,16 +94,52 @@ export function Education() {
               {certifications.map((cert, i) => (
                 <Reveal key={cert.id} delay={i * 0.08}>
                   <div className="glass-card p-6">
-                    <h4 className="font-display text-base font-bold text-text-primary">
-                      {cert.name}
-                    </h4>
-                    <p className="mt-1 text-sm text-purple-primary font-medium">{cert.issuer}</p>
-                    <p className="mt-1 text-xs text-text-muted">Periode: {cert.period}</p>
-                    {cert.credentialId && (
-                      <p className="mt-3 inline-block rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs text-text-muted">
-                        Penerbit: {cert.credentialId}
-                      </p>
-                    )}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-display text-base font-bold text-text-primary">
+                          {cert.name}
+                        </h4>
+                        <p className="mt-1 text-sm text-purple-primary font-medium">{cert.issuer}</p>
+                        <p className="mt-1 text-xs text-text-muted">Diterbitkan: {cert.period}</p>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {cert.credentialId && (
+                            <span className="inline-block rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs text-text-muted">
+                              {cert.credentialId}
+                            </span>
+                          )}
+                          {cert.url && (
+                            <a
+                              href={cert.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-purple-primary/30 bg-purple-primary/10 px-2.5 py-1 text-xs font-semibold text-purple-primary transition-colors hover:bg-purple-primary hover:text-on-accent focus-ring"
+                            >
+                              <span>Lihat Badge</span>
+                              <ExternalLink size={12} aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {cert.badgeImage && (
+                        <a
+                          href={cert.url || '#'}
+                          target={cert.url ? '_blank' : undefined}
+                          rel={cert.url ? 'noopener noreferrer' : undefined}
+                          className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border-subtle bg-bg-elevated p-1 transition-transform duration-300 hover:scale-105"
+                          title={`Verifikasi ${cert.name}`}
+                        >
+                          <Image
+                            src={cert.badgeImage}
+                            alt={`Badge ${cert.name}`}
+                            fill
+                            sizes="64px"
+                            className="object-contain p-0.5"
+                          />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </Reveal>
               ))}

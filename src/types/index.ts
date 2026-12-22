@@ -78,6 +78,7 @@ export interface CertificationItem {
   period: string;
   credentialId?: string;
   url?: string;
+  badgeImage?: string;
 }
 
 export interface SkillCategory {
