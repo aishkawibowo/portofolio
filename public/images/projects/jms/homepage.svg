@@ -16,7 +16,7 @@
   <circle cx="28" cy="21" r="5" fill="#EF4444" opacity="0.85"/>
   <circle cx="44" cy="21" r="5" fill="#F59E0B" opacity="0.85"/>
   <circle cx="60" cy="21" r="5" fill="#10B981" opacity="0.85"/>
-  <text x="450" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#A99AB8" text-anchor="middle">Jaya Makmur Sentosa (JMS) — Food Processing Machinery Corporate Website</text>
+  <text x="450" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#A99AB8" text-anchor="middle">PT Jupiter Mitra Setia (JMS) — jupiterms.co.id</text>
 
   <!-- Website Navbar -->
   <g transform="translate(0, 42)">
@@ -25,7 +25,7 @@
     
     <rect x="35" y="14" width="28" height="24" rx="4" fill="#C4A1FF"/>
     <text x="49" y="31" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#17121F" text-anchor="middle">JMS</text>
-    <text x="72" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FAF5FF">JAYA MAKMUR SENTOSA</text>
+    <text x="72" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FAF5FF">JUPITER MITRA SETIA</text>
 
     <!-- Nav Items -->
     <text x="380" y="31" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4A1FF">Beranda</text>
